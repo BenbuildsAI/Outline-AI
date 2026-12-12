@@ -1,21 +1,5 @@
-# Normalize source, documentation, and scripts to LF line endings
-* text=auto
-*.html text eol=lf
-*.py text eol=lf
-*.md text eol=lf
-*.command text eol=lf
-*.sh text eol=lf
-*.json text eol=lf
-*.css text eol=lf
-*.js text eol=lf
-
-# Treat common binary assets and archives as binary
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.gif binary
-*.webp binary
-*.ico binary
-*.pdf binary
-*.zip binary
-*.gz binary
+Start.command linguist-language=Shell
+Start Terminal.command linguist-language=Shell
+index.html linguist-language=HTML
+planner.py linguist-language=Python
+server.py linguist-language=Python
