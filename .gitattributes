@@ -1,5 +1,7 @@
-Start.command linguist-language=Shell
-Start Terminal.command linguist-language=Shell
+agent.py linguist-language=Python
 index.html linguist-language=HTML
+memory.py linguist-language=Python
 planner.py linguist-language=Python
 server.py linguist-language=Python
+Start.command linguist-language=Shell
+Start Terminal.command linguist-language=Shell
