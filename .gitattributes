@@ -1,3 +1,5 @@
+agent.py linguist-language=Python
 index.html linguist-language=HTML
+memory.py linguist-language=Python
 planner.py linguist-language=Python
 server.py linguist-language=Python
