@@ -2592,7 +2592,7 @@ class GPTResearcher:
     ):
         """
         Initialize a GPT Researcher instance.
-        
+
         Args:
             query (str): The research query or question.
             report_type (str): Type of report to generate.
@@ -2632,7 +2632,7 @@ class GPTResearcher:
                 - connection_url (str): URL for WebSocket or HTTP connection
                 - connection_type (str): Connection type (stdio, websocket, http)
                 - connection_token (str): Authentication token for remote connections
-                
+
                 Example:
                 ```python
                 mcp_configs=[{
@@ -2643,7 +2643,7 @@ class GPTResearcher:
                 ```
             mcp_strategy (str, optional): MCP execution strategy. Options:
                 - "fast" (default): Run MCP once with original query for best performance
-                - "deep": Run MCP for all sub-queries for maximum thoroughness  
+                - "deep": Run MCP for all sub-queries for maximum thoroughness
                 - "disabled": Skip MCP entirely, use only web retrievers
             research_observer: Optional callable or object with an ``on_event``
                 method. Observer failures never interrupt research.
@@ -2686,17 +2686,17 @@ class GPTResearcher:
         self.log_handler = log_handler
         self.research_observer = research_observer
         self.prompt_family = get_prompt_family(prompt_family or self.cfg.prompt_family, self.cfg)
-        
+
         # Process MCP configurations if provided
         self.mcp_configs = mcp_configs
         if mcp_configs:
             self._process_mcp_configs(mcp_configs)
-        
+
         self.retrievers = get_retrievers(self.headers, self.cfg)
         # Built on first use: with the Jev or no-op context filter a standard
         # research run never needs an embedding model, or its credentials.
         self._memory = None
-        
+
         # Set default encoding to utf-8
         self.encoding = kwargs.get('encoding', 'utf-8')
         self.kwargs.pop('encoding', None)  # Remove encoding from kwargs to avoid passing it to LLM calls
@@ -2718,10 +2718,10 @@ class GPTResearcher:
 
         # Handle MCP strategy configuration with backwards compatibility
         self.mcp_strategy = self._resolve_mcp_strategy(mcp_strategy, mcp_max_iterations)
-    
+
     def _generate_research_id(self) -> str:
         """Generate a unique research ID for this session.
-        
+
         Returns:
             A unique string identifier for this research session.
         """
@@ -2736,17 +2736,17 @@ class GPTResearcher:
     def _resolve_mcp_strategy(self, mcp_strategy: str | None, mcp_max_iterations: int | None) -> str:
         """
         Resolve MCP strategy from various sources with backwards compatibility.
-        
+
         Priority:
         1. Parameter mcp_strategy (new approach)
-        2. Parameter mcp_max_iterations (backwards compatibility)  
+        2. Parameter mcp_max_iterations (backwards compatibility)
         3. Config MCP_STRATEGY
         4. Default "fast"
-        
+
         Args:
             mcp_strategy: New strategy parameter
             mcp_max_iterations: Legacy parameter for backwards compatibility
-            
+
         Returns:
             str: Resolved strategy ("fast", "deep", or "disabled")
         """
@@ -2768,12 +2768,12 @@ class GPTResearcher:
                 import logging
                 logging.getLogger(__name__).warning(f"Invalid mcp_strategy '{mcp_strategy}', defaulting to 'fast'")
                 return "fast"
-        
+
         # Priority 2: Convert mcp_max_iterations for backwards compatibility
         if mcp_max_iterations is not None:
             import logging
             logging.getLogger(__name__).warning("mcp_max_iterations is deprecated, use mcp_strategy instead")
-            
+
             if mcp_max_iterations == 0:
                 return "disabled"
             elif mcp_max_iterations == 1:
@@ -2783,7 +2783,7 @@ class GPTResearcher:
             else:
                 # Treat any other number as fast mode
                 return "fast"
-        
+
         # Priority 3: Use config setting
         if hasattr(self.cfg, 'mcp_strategy'):
             config_strategy = self.cfg.mcp_strategy
@@ -2795,7 +2795,7 @@ class GPTResearcher:
                 return "fast"
             elif config_strategy == "comprehensive":
                 return "deep"
-            
+
         # Priority 4: Default to fast
         return "fast"
 
@@ -2917,7 +2917,7 @@ class GPTResearcher:
         await self._log_event("research", step="research_completed", details={
             "context_length": len(self.context)
         })
-        
+
         # Pre-generate images if enabled (happens BEFORE report writing for better UX)
         self.available_images = []
         if self.image_generator and self.image_generator.is_enabled():
@@ -2932,7 +2932,7 @@ class GPTResearcher:
             await self._log_event("research", step="images_pre_generated", details={
                 "images_count": len(self.available_images)
             })
-        
+
         return self.context
 
     async def _handle_deep_research(self, on_progress=None):
@@ -3003,7 +3003,7 @@ class GPTResearcher:
         """
         # Use pre-generated images if available (generated during conduct_research)
         has_available_images = bool(self.available_images)
-        
+
         self._current_step = "report_writing"
         await self._log_event("research", step="writing_report", details={
             "existing_headers": existing_headers,
