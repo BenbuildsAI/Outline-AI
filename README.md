@@ -30,3 +30,5 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('mlx
 <img width="1889" height="802" alt="Screenshot 2026-12-19 at 1 09 31 PM" src="https://github.com/user-attachments/assets/d4241211-ac6f-4de4-b060-4dd2ecc23bef" />
 
 2. Server.py will start running when you log into your Mac (Sorry for those on Linux and Windows) and will turn off when you log out of your Mac. This is so when you open the HTML, it starts automatically.
+
+3. This project is still in development, and isn't in an open state yet. It currently works, but there are several bugs that I need to work out.
