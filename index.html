@@ -19,10 +19,25 @@ select#intelligence{background:#252832;color:#c7d0ed;border:1px solid #414653;bo
 .attachment-list:empty{display:none}
 @media(max-width:630px){.composer-bottom{gap:6px}.effort-control{flex-direction:column;gap:0;font-size:11px}#level-label{text-align:center}#intelligence{width:70px;min-height:20px}#attach,#send{padding:8px}}
 
-.sidebar-bottom .dot{flex:none}
-</style></head><body>
+#rename-dialog{color:#e4e7f2;background:#1e2027;border:1px solid #3d4150;border-radius:16px;width:min(370px,85vw);padding:24px;margin:auto}
+#rename-dialog::backdrop{background:#08090bb0}
+#rename-dialog label{font-size:16px;font-weight:600}
+#rename-dialog input{display:block;width:100%;background:#13151a;color:inherit;border:1px solid #7784af;padding:12px;margin:18px 0;border-radius:8px;font:inherit;box-sizing:border-box}
+.rename-actions{display:flex;justify-content:flex-end;gap:12px}
+.rename-actions button,.saved-file{padding:9px 14px;border:1px solid #44495b;border-radius:8px;background:#292c35;color:#dbe0ed;cursor:pointer}
+#rename-accept,.saved-file{background:#b3c0ee;color:#151822;font-weight:600}
+.rename-tool{padding:5px 6px;border:0;background:none;color:#adb9dd;cursor:pointer;flex:none;font-size:15px}
+.rename-tool:hover{background:#34394a;border-radius:5px}
+.breadcrumb{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.header-actions{flex:none}
+.saved-file{display:block;margin-top:14px;max-width:100%;overflow-wrap:anywhere}
+</style></head><body><dialog id="rename-dialog" aria-labelledby="rename-heading"><form id="rename-form">
+<label id="rename-heading" for="rename-value">Rename chat</label>
+<input id="rename-value" required maxlength="90" autocomplete="off">
+<div class="rename-actions"><button type="button" id="rename-cancel">Cancel</button><button id="rename-accept" type="submit">Save</button></div>
+</form></dialog>
 <div class="app"><aside class="sidebar"><div class="brand"><span class="mark">o</span> outline</div><p class="subtle">Your projects. Your local AI.</p><button class="new" id="new">＋ &nbsp; New project</button><div class="label">PROJECTS</div><nav class="projects" id="projects" aria-label="Projects"></nav><div class="sidebar-bottom"><div class="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></div><p class="subtle">Llama 3.2 · 3B · 4-bit<br>Running on your Mac</p></div></aside>
-<main class="main"><header><div class="breadcrumb">Projects &nbsp; / &nbsp; <strong id="title">New project</strong></div><div class="header-actions"><button class="delete" id="delete-current" aria-label="Delete current chat" title="Delete current chat">Delete chat</button><span class="pill" id="badge">CONNECTING</span></div></header><div class="scroll" id="scroll"><section class="welcome" id="welcome"><div class="eyebrow">A SPACE TO THINK</div><h1>What are we building?</h1><p>Talk through your idea, work out the details, and turn it into a plan you can actually build.</p><div class="model-note">Llama 3.2 runs locally through MLX.<br>Local model · GPT Researcher for approved-site research.</div></section><div class="messages" id="messages" aria-live="polite"></div></div><div class="composer-wrap"><div class="toast" id="toast" hidden><span>Chat deleted.</span><button class="text-btn" id="undo">Undo</button></div><div class="error" id="error" role="alert" hidden></div><form class="composer" id="form"><div id="attachments" class="attachment-list" aria-label="Attached files"></div><input type="file" id="file-input" multiple hidden accept=".txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.yaml,.yml,.sql,.xml,.svg"><textarea id="input" aria-label="Message your local AI" placeholder="Describe your project…" required></textarea><div class="composer-bottom"><button type="button" id="attach" class="attach-button">＋ Attach</button><label class="effort-control" title="Adjust how thoroughly Outline reviews each response"><span id="level-label">Thorough</span><input type="range" id="intelligence" aria-label="Chat intensity" min="0" max="2" step="1" value="2"></label><button class="send" id="send" disabled>Connecting…</button></div></form><div class="footer"><span>Saved in this browser</span><button class="text-btn" id="export">↓ Export conversation</button></div></div></main></div>
+<main class="main"><header><div class="breadcrumb">Projects &nbsp; / &nbsp; <strong id="title">New project</strong></div><div class="header-actions"><button class="rename-tool" id="rename-current" aria-label="Rename current chat" title="Rename chat">✎</button><button class="delete" id="delete-current" aria-label="Delete current chat" title="Delete current chat">Delete chat</button><span class="pill" id="badge">CONNECTING</span></div></header><div class="scroll" id="scroll"><section class="welcome" id="welcome"><div class="eyebrow">A SPACE TO THINK</div><h1>What are we building?</h1><p>Talk through your idea, work out the details, and turn it into a plan you can actually build.</p><div class="model-note">Llama 3.2 runs locally through MLX.<br>Local model · GPT Researcher for filtered web research.</div></section><div class="messages" id="messages" aria-live="polite"></div></div><div class="composer-wrap"><div class="toast" id="toast" hidden><span>Chat deleted.</span><button class="text-btn" id="undo">Undo</button></div><div class="error" id="error" role="alert" hidden></div><form class="composer" id="form"><div id="attachments" class="attachment-list" aria-label="Attached files"></div><input type="file" id="file-input" multiple hidden accept=".txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.yaml,.yml,.sql,.xml,.svg"><textarea id="input" aria-label="Message your local AI" placeholder="Describe your project…" required></textarea><div class="composer-bottom"><button type="button" id="attach" class="attach-button">＋ Attach</button><label class="effort-control" title="Adjust how thoroughly Outline reviews each response"><span id="level-label">Thorough</span><input type="range" id="intelligence" aria-label="Chat intensity" min="0" max="2" step="1" value="2"></label><button class="send" id="send" disabled>Connecting…</button></div></form><div class="footer"><span>Local AI · Saved in this browser</span><button class="text-btn" id="export">↓ Export conversation</button></div></div></main></div>
 <div id="drop-overlay" class="drop-overlay" hidden>Drop files to attach<small>Text, code, Markdown, CSV and JSON</small></div><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -60,7 +75,7 @@ function persist(){try{localStorage.setItem('outline-local-v2',JSON.stringify(pr
 
 // Markdown is built with DOM nodes only: never execute model-generated HTML.
 const linkHosts=new Set(["ai.google.dev", "artificialanalysis.ai", "deepmind.google", "developer.mozilla.org", "developers.llamaindex.ai", "docs.anthropic.com", "docs.github.com", "docs.gptr.dev", "docs.langchain.com", "docs.llamaindex.ai", "docs.python.org", "en.wikipedia.org", "openai.com", "reference.langchain.com", "science.nasa.gov", "swebench.com", "www.anthropic.com", "www.nasa.gov", "www.nist.gov", "www.noaa.gov", "www.python.org", "www.si.edu", "www.swebench.com"]);
-function safeLink(value){try{const u=new URL(value);return u.protocol==='https:'&&linkHosts.has(u.hostname)&&!u.username&&!u.password&&(!u.port||u.port==='443')?u.href:null;}catch{return null;}}
+function safeLink(value,read=[]){try{const u=new URL(value);return u.protocol==='https:'&&(linkHosts.has(u.hostname)||read.some(s=>s.url===value))&&!u.username&&!u.password&&(!u.port||u.port==='443')?u.href:null;}catch{return null;}}
 function inline(parent,text,depth=0){
  if(depth>3){parent.append(document.createTextNode(text));return;}
  const pattern=/(`[^`\n]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\))/g;
@@ -76,7 +91,7 @@ function presentation(message){
  let text=message.content,sources=[];
  if(message.role==='assistant'){
   const marker=text.lastIndexOf('\n\nPages actually read:\n');
-  if(marker>=0){const footer=text.slice(marker);for(const m of footer.matchAll(/\[\d+\]\s+([\s\S]*?)\s+—\s+(https:\/\/\S+)/g)){const url=safeLink(m[2]);if(url&&!sources.some(s=>s.url===url))sources.push({title:m[1].replace(/\s+/g,' ').trim(),url});}if(sources.length)text=text.slice(0,marker);}
+  if(marker>=0){const footer=text.slice(marker);for(const m of footer.matchAll(/\[\d+\]\s+([\s\S]*?)\s+—\s+(https:\/\/\S+)/g)){const url=safeLink(m[2],message.dataset||message.activity?.sources||[]);if(url&&!sources.some(s=>s.url===url))sources.push({title:m[1].replace(/\s+/g,' ').trim(),url});}if(sources.length)text=text.slice(0,marker);}
   // Consolidate bibliography-only blocks; preserve substantive uncertainty text.
   if(sources.length){const lines=text.split('\n'),kept=[];let bibliography=false;
    for(const line of lines){const heading=line.trim().replace(/^[#\s]+/,'').replace(/\*\*/g,'').replace(/:$/,'').toLowerCase();
@@ -172,7 +187,15 @@ function renderBody(parent,message){
   if(message.attachments?.length){const files=document.createElement('div');files.className='sent-attachments';for(const file of message.attachments)files.append(attachmentCard(file));parent.append(files);}
   else if(message.attachmentNames?.length){const badge=document.createElement('div');badge.className='attachment-badge';badge.textContent='Attached: '+message.attachmentNames.join(', ');parent.append(badge);}return;
  }
- const view=presentation(message);markdown(parent,view.text);if(!busy&&view.text.trim())parent.append(fileTools('outline-document.md',message.content));
+ const view=presentation(message);markdown(parent,view.text);if(message.files?.length){
+  for(const file of message.files){
+   if(typeof file.content!=='string')continue;
+   const btn=document.createElement('button');btn.className='saved-file';btn.type='button';
+   btn.textContent='↓ Download '+file.name;
+   btn.onclick=()=>{const a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(new Blob([file.content],{type:'application/octet-stream'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);};
+   parent.append(btn);
+  }
+ }else if(!busy&&view.text.trim())parent.append(fileTools('outline-document.md',message.content));
  if(view.sources.length){const box=document.createElement('section');box.className='source-list';const label=document.createElement('div');label.className='source-label';label.textContent='Sources · '+view.sources.length+' pages read';box.append(label);
  for(const [i,source] of view.sources.entries()){const a=document.createElement('a');a.className='source-link';a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(i+1)+'. '+source.title;const host=document.createElement('span');host.className='source-domain';host.textContent=new URL(source.url).hostname;a.append(host);box.append(a);}parent.append(box);}
  if(message.dataset?.length){
@@ -188,14 +211,28 @@ function renderBody(parent,message){
 }
 function activityCard(message){
  const box=document.createElement('details');box.className='activity';const activeReply=busy&&current().messages[current().messages.length-1]===message;box.open=activeReply&&!/^(Done|Failed)/.test(message.activity.stage||'');
- const summary=document.createElement('summary'),stage=message.activity.stage||'Waiting…';const phase=message.content?'writing':/^(Searching:|Reading approved)/.test(stage)?'searching':/^(Checking|Comparing|Reviewing|Verifying)/.test(stage)?'checking':/^(Local model call|Generating|Selecting|Running tests)/.test(stage)?'thinking':'waiting';
+ const summary=document.createElement('summary'),stage=message.activity.stage||'Waiting…';const phase=message.content?'writing':/^(Searching:|Reading web)/.test(stage)?'searching':/^(Checking|Comparing|Reviewing|Verifying)/.test(stage)?'checking':/^(Local model call|Generating|Selecting|Running tests)/.test(stage)?'thinking':'waiting';
  const running=activeReply&&!/^(Done|Failed)/.test(stage);if(running){const indicator=document.createElement('span');indicator.className='status-orbit '+phase;indicator.setAttribute('aria-hidden','true');summary.append(indicator);}const text=document.createElement('span');text.className='activity-text';if(running){const label=document.createElement('span');label.className='activity-state';label.textContent=phase;text.append(label);}const detail=document.createElement('span');detail.textContent=formatActivity(stage);text.append(detail);summary.append(text);box.append(summary);
  const query=document.createElement('div');query.className='search-query';query.textContent=message.activity.query?'Research topic: '+message.activity.query:(message.activity.mode==='off'?'Web search off':'Automatic research decision');box.append(query);
  const list=document.createElement('ol');for(const step of message.activity.steps||[]){const item=document.createElement('li');item.textContent=formatActivity(step);list.append(item);}box.append(list);
  const sources=document.createElement('div');sources.className='sources';sources.textContent=(message.activity.sources||[]).map((s,i)=>'['+(i+1)+'] '+s.title+(s.source_type==='curated starting point'?' (curated starting point)':'')+'\n'+s.url).join('\n\n');box.append(sources);return box;
 }
-function render(){const p=current();$('title').textContent=p.title;$('welcome').hidden=!!p.messages.length;$('projects').replaceChildren();for(const item of projects){const b=document.createElement('button');b.className='project'+(item.id===active?' active':'');b.textContent=item.title;b.title=item.title;b.disabled=busy;b.onclick=()=>{active=item.id;error('');render();};const row=document.createElement('div');row.className='project-row';const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete chat';del.setAttribute('aria-label','Delete chat: '+item.title);del.disabled=busy;del.onclick=()=>deleteChat(item.id);row.append(b,del);$('projects').append(row);}$('messages').replaceChildren();for(const m of p.messages){const a=document.createElement('article');a.className='message '+m.role;const who=document.createElement('div');who.className='who';who.textContent=m.role==='user'?'YOU':'OUTLINE';const body=document.createElement('div');body.className='body';renderBody(body,m);a.append(who);if(m.activity)a.append(activityCard(m));a.append(body);$('messages').append(a);}$('status').textContent=online?'Local server ready':'Model offline';$('dot').classList.toggle('online',online);$('badge').textContent=online?'LOCAL AI':'OFFLINE';$('send').disabled=busy||!online;$('send').textContent=busy?'Thinking…':online?'Send ↑':'Offline';$('new').disabled=busy;$('intelligence').disabled=busy;$('delete-current').disabled=busy;$('scroll').scrollTop=$('scroll').scrollHeight;renderAttachments();}
-async function check(){const wasOnline=online;try{const r=await fetch('/api/status',{signal:AbortSignal.timeout(5000)});const d=await r.json();online=r.ok&&d.ready;if(online&&$('error').textContent.startsWith('Cannot reach'))error('');}catch{online=false;}if(!online)error('Cannot reach the local model. Run outline in Terminal, then reload this page.');if(!busy&&wasOnline!==online)render();}
+function renameChat(item){
+ if(busy||!item)return;
+ const field=$('rename-value'), modal=$('rename-dialog');
+ field.value=item.title;
+ $('rename-form').onsubmit=e=>{
+  e.preventDefault();
+  const name=field.value.trim();
+  if(!name){field.focus();return;}
+  item.title=name;item.customTitle=true;persist();modal.close();render();
+ };
+ modal.showModal();field.focus();field.select();
+}
+$('rename-current').onclick=()=>renameChat(current());
+$('rename-cancel').onclick=()=>$('rename-dialog').close();
+function render(){$('rename-current').disabled=busy;const p=current();$('title').textContent=p.title;$('welcome').hidden=!!p.messages.length;$('projects').replaceChildren();for(const item of projects){const b=document.createElement('button');b.className='project'+(item.id===active?' active':'');b.textContent=item.title;b.title=item.title;b.disabled=busy;b.onclick=()=>{active=item.id;error('');render();};const row=document.createElement('div');row.className='project-row';const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete chat';del.setAttribute('aria-label','Delete chat: '+item.title);del.disabled=busy;del.onclick=()=>deleteChat(item.id);const edit=document.createElement('button');edit.className='rename-tool';edit.textContent='✎';edit.title='Rename chat';edit.setAttribute('aria-label','Rename '+item.title);edit.disabled=busy;edit.onclick=()=>renameChat(item);row.append(b,edit,del);$('projects').append(row);}$('messages').replaceChildren();for(const m of p.messages){const a=document.createElement('article');a.className='message '+m.role;const who=document.createElement('div');who.className='who';who.textContent=m.role==='user'?'YOU':'OUTLINE';const body=document.createElement('div');body.className='body';renderBody(body,m);a.append(who);if(m.activity)a.append(activityCard(m));a.append(body);$('messages').append(a);}$('status').textContent=online?'Model connected':'Model offline';$('dot').classList.toggle('online',online);$('badge').textContent=online?'LOCAL AI':'OFFLINE';$('send').disabled=busy||!online;$('send').textContent=busy?'Thinking…':online?'Send ↑':'Offline';$('new').disabled=busy;$('intelligence').disabled=busy;$('delete-current').disabled=busy;$('scroll').scrollTop=$('scroll').scrollHeight;renderAttachments();}
+async function check(){const wasOnline=online;try{const r=await fetch('/api/status',{signal:AbortSignal.timeout(5000)});const d=await r.json();online=r.ok&&d.ready;if(online&&$('error').textContent.startsWith('Cannot reach'))error('');}catch{online=false;}if(!online)error('Cannot reach the local model. Double-click Start.command in the project folder, then reload this page.');if(!busy&&wasOnline!==online)render();}
 function deleteChat(id){if(busy)return;const index=projects.findIndex(p=>p.id===id);if(index<0)return;deleted={chat:projects[index],index};projects.splice(index,1);if(!projects.length)projects.push(fresh());if(active===id){active=projects[0].id;$('input').value='';}error('');persist();render();$('toast').hidden=false;}
 $('delete-current').onclick=()=>deleteChat(active);
 $('undo').onclick=()=>{if(!deleted||busy)return;projects.splice(deleted.index,0,deleted.chat);active=deleted.chat.id;deleted=null;$('toast').hidden=true;persist();render();};
@@ -203,7 +240,7 @@ $('form').onsubmit=async e=>{
  e.preventDefault();if(busy||attaching||!online)return;
  const value=$('input').value.trim();if(!value)return;error('');const searchMode='auto';
  const p=current(),oldTitle=p.title,oldLength=p.messages.length;
- if(!p.messages.length)p.title=value.slice(0,42);
+ if(!p.messages.length&&!p.customTitle)p.title=value.slice(0,42);
  const sentFiles=p.attachments||[];
  p.messages.push({role:'user',content:value,attachments:sentFiles,attachmentNames:sentFiles.map(f=>f.name)});
  p.attachments=[];
@@ -217,7 +254,7 @@ $('form').onsubmit=async e=>{
   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:requestMessages,search_mode:searchMode,attachments:requestAttachments,effort:effortLevel}),signal:AbortSignal.timeout(600000)});
   if(!r.ok){const d=await r.json();throw Error(d.error||'The model could not respond.');}
   const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='',done=false;
-  function consume(line){if(!line.trim())return;const event=JSON.parse(line);if(typeof event.search_query==='string')reply.activity.query=event.search_query;if(event.dataset)reply.dataset=event.dataset;if(event.sources)reply.activity.sources=event.sources.map(({title,url,source_type})=>({title,url,source_type}));if(event.status)activity(event.status);if(event.error)throw Error(event.error);if(event.done){done=true;activity('Done · '+elapsed((performance.now()-started)/1000));}if(typeof event.delta==='string'){const scroller=$('scroll');const follow=scroller.scrollHeight-scroller.scrollTop-scroller.clientHeight<100;const firstText=!reply.content;reply.content+=event.delta;if(firstText&&event.delta)activity('Writing your answer…');renderBody(output,reply);$('send').textContent='Writing…';if(follow)scroller.scrollTop=scroller.scrollHeight;}}
+  function consume(line){if(!line.trim())return;const event=JSON.parse(line);if(event.files)reply.files=event.files;if(typeof event.search_query==='string')reply.activity.query=event.search_query;if(event.dataset)reply.dataset=event.dataset;if(event.sources)reply.activity.sources=event.sources.map(({title,url,source_type})=>({title,url,source_type}));if(event.status)activity(event.status);if(event.error)throw Error(event.error);if(event.done){done=true;activity('Done · '+elapsed((performance.now()-started)/1000));}if(typeof event.delta==='string'){const scroller=$('scroll');const follow=scroller.scrollHeight-scroller.scrollTop-scroller.clientHeight<100;const firstText=!reply.content;reply.content+=event.delta;if(firstText&&event.delta)activity('Writing your answer…');renderBody(output,reply);$('send').textContent='Writing…';if(follow)scroller.scrollTop=scroller.scrollHeight;}}
   try{while(true){const chunk=await reader.read();if(chunk.done){buffer+=decoder.decode();if(buffer.trim())consume(buffer);break;}buffer+=decoder.decode(chunk.value,{stream:true});let newline;while((newline=buffer.indexOf('\n'))!==-1){consume(buffer.slice(0,newline));buffer=buffer.slice(newline+1);}}}finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
   if(!done)throw Error('The response was interrupted.');
   if(!reply.content.trim())throw Error('The model returned an empty answer.');persist();
