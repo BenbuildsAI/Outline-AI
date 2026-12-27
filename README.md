@@ -31,4 +31,4 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('mlx
 
 2. Server.py will start running when you log into your Mac (Sorry for those on Linux and Windows) and will turn off when you log out of your Mac. This is so when you open the HTML, it starts automatically.
 
-3. This project is still in development, and isn't in an open state yet. It currently works, but there are several bugs that I need to work out.
+3. This project is still in development, with several bugs and issue's that need to be worked out, along with further testing, and a build it data base.
